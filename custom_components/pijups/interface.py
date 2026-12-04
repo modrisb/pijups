@@ -337,8 +337,8 @@ class PiJups:
                 faults = self.call_pijuice_with_error_check(self.status.GetFaultStatus)
                 _LOGGER.warning(
                     "%s %s faults '%s'",
-                    self.piju_device_info["manufacturer"],
-                    self.piju_device_info["model"],
+                    self.piju_device_info.manufacturer,
+                    self.piju_device_info.model,
                     faults,
                 )
                 persistent_notification.create(
@@ -382,13 +382,13 @@ class PiJups:
                 #    return None
             else:
                 if isinstance(return_data.get("data", {}), dict):  # "<class 'dict'>":
-                    for piju_key in return_data.keys():
+                    for piju_key in return_data:
                         if piju_key not in ("data", "error"):
                             return_data["data"][piju_key] = return_data[piju_key]
                     return_data = return_data.get("data", {})
                 else:
                     extra_keys_in_return_data = False
-                    for piju_key in return_data.keys():
+                    for piju_key in return_data:
                         if piju_key not in ("data", "error"):
                             extra_keys_in_return_data = True
                             break

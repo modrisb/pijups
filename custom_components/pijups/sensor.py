@@ -8,7 +8,7 @@ from homeassistant.components.hassio.const import (
     DOMAIN as HASSIO_DOMAIN,
 )
 from homeassistant.components.hassio.services import (
-    SERVICE_HOST_SHUTDOWN,
+    HassioService,
 )
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -121,7 +121,7 @@ async def async_setup_entry(
     async def check_service_calls(event: Event) -> None:
         """Collect shutdown/re-start source information."""
         if (event.data.get(ATTR_DOMAIN) == HASSIO_DOMAIN) and (
-            event.data.get(ATTR_SERVICE) == SERVICE_HOST_SHUTDOWN
+            event.data.get(ATTR_SERVICE) == HassioService.HOST_SHUTDOWN
         ):
             services_noticed[
                 0
@@ -140,7 +140,7 @@ async def async_setup_entry(
         _LOGGER.debug(
             "UPS event status for %s:%s and %s:%s  %s, powered:%s, HASS return code:%s",
             HASSIO_DOMAIN,
-            SERVICE_HOST_SHUTDOWN,
+            HassioService.HOST_SHUTDOWN,
             HOMEASSISTANT_DOMAIN,
             SERVICE_HOMEASSISTANT_RESTART,
             services_noticed,

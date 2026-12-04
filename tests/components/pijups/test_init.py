@@ -4,7 +4,7 @@ from homeassistant.components.hassio.const import (
     DOMAIN as HASSIO_DOMAIN,
 )
 from homeassistant.components.hassio.services import (
-    SERVICE_HOST_SHUTDOWN,
+    HassioService,
 )
 from homeassistant.components.pijups.interface import PiJups
 from homeassistant.config_entries import ConfigEntryState
@@ -96,7 +96,7 @@ async def pijups_shutdown(hass, hassio_restart, ha_restart, powered, return_code
     )
     await hass.async_block_till_done()
 
-    hass.services.async_register(HASSIO_DOMAIN, SERVICE_HOST_SHUTDOWN, async_none)
+    hass.services.async_register(HASSIO_DOMAIN, HassioService.HOST_SHUTDOWN, async_none)
     await hass.async_block_till_done()
 
     async def run_pijups_shutdown(hass, entry):
@@ -120,7 +120,7 @@ async def pijups_shutdown(hass, hassio_restart, ha_restart, powered, return_code
         if hassio_restart:
             await hass.services.async_call(
                 HASSIO_DOMAIN,
-                SERVICE_HOST_SHUTDOWN,
+                HassioService.HOST_SHUTDOWN,
                 blocking=True,
             )
         await hass.async_block_till_done()

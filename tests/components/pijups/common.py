@@ -20,7 +20,7 @@ from homeassistant.core import HomeAssistant
 
 from .smbus2 import SMBus
 
-from tests.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 CONFIG_DATA = {CONF_I2C_BUS: DEFAULT_I2C_BUS, CONF_I2C_ADDRESS: DEFAULT_I2C_ADDRESS}
 

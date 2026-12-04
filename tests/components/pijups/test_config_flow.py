@@ -25,7 +25,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from .smbus2 import SMBus
 
 from tests.components.pijups import common, test_pijups_interface
-from tests.common import (
+from pytest_homeassistant.common import (
     async_capture_events,
 )
 

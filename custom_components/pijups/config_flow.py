@@ -51,7 +51,6 @@ class PiJuConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """PiJuPS HAT configuration flow flow."""
 
     VERSION = 1
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_POLL
 
     @staticmethod
     @callback
